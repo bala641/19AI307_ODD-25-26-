@@ -20,11 +20,10 @@ To demonstrate the use of an inner class in Java and access its methods through 
 
 ## PROGRAM:
  ```
-Program to implement a InnerClass using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+Program to implement a Looping Statement using Java
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
-
 ## SOURCE CODE:
 
 ```java
