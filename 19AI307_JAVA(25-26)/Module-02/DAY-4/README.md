@@ -20,11 +20,10 @@ To demonstrate accessing a static variable in Java using both the class name and
 
 ## PROGRAM:
  ```
-Program to implement a Access Specifiers using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+Program to implement a Looping Statement using Java
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
-
 ## SOURCE CODE:
 
 ```JAVA
