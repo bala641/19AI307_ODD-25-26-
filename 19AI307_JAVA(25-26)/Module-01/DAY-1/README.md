@@ -45,8 +45,8 @@ To write a Java program that reads two integer numbers from the user and perform
 ## PROGRAM:
  ```
 Program to implement variables and Operators using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
 
 ## Sourcecode.java:
