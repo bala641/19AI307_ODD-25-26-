@@ -1,22 +1,24 @@
-# Ex.No:5(C)  FILE HANDLING USING JAVA
+# Ex.No:5(B) SERIALIZATION AND DESERIALIZATION 
+
 ## QUESTION:
-Write a program to count the number of characters in a file.
+Write a Java program to serialize a collection of objects (like ArrayList<Student>) into a file.
 
 ## AIM:
-To develop a Java program that writes user input into a file and counts the total number of characters stored in that file using basic file handling operations.
+Write a Java program to serialize a collection of objects (like ArrayList<Student>) into a file.
 
 ## ALGORITHM :
 1.	Start the program.
 2.	Import the necessary package 'java.util'
-3.	Read input from the user and write it into a file.
-4.	Read the file character-by-character using FileReader.
-5.	Increment a counter for each character read.
-6.	Display the final character count.
-7.	End the program.
+3.	Create a Student class implementing Serializable.
+4.	Capture user-defined student data and populate an ArrayList.
+5.	Serialize the list into a .dat file using ObjectOutputStream.
+6.	Deserialize the list back into memory using ObjectInputStream.
+7.	Display retrieved objects and terminate the program.
+8.	Stop the program.
 
 ## PROGRAM:
  ```
-Program to implement a File Handling using Java
+Program to implement a Serialization and Deserialization using Java
 Developed by: BALA B
 RegisterNumber: 212224100005
 ```
@@ -25,45 +27,90 @@ RegisterNumber: 212224100005
 
 ```JAVA
 import java.io.*;
-import java.util.Scanner;
+import java.util.*;
 
-public class CharacterCountInFile {
-    public static void main(String[] args) {
-        String fileName = "charcount.txt";
-        Scanner scanner = new Scanner(System.in);
+// Student class must implement Serializable
+class Student implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-        try {
-            // Take input from user
-            String input = scanner.nextLine();
+    private int id;
+    private String name;
+    private double marks;
 
-            // Write input to file
-            FileWriter writer = new FileWriter(fileName);
-            writer.write(input);
-            writer.close();
+    public Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
 
-            // Count characters by reading the file
-            FileReader reader = new FileReader(fileName);
-            int count = 0;
-            while (reader.read() != -1) {
-                count++;
-            }
-            reader.close();
+    @Override
+    public String toString() {
+        return "Student{id=" + id + ", name='" + name + "', marks=" + marks + "}";
+    }
+}
 
-            // Display result
-            System.out.println("Number of characters written to the file: " + count);
+public class StudentSerializationUserInput {
 
+    // Serialize list of students
+    public static void serializeStudents(List<Student> students, String fileName) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fileName))) {
+            oos.writeObject(students);
+            System.out.println("Students serialized successfully into: " + fileName);
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        } finally {
-            scanner.close();
+            System.out.println("Error during serialization: " + e.getMessage());
         }
+    }
+
+    // Deserialize list of students
+    @SuppressWarnings("unchecked")
+    public static List<Student> deserializeStudents(String fileName) {
+        List<Student> students = null;
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fileName))) {
+            students = (List<Student>) ois.readObject();
+            System.out.println("Students deserialized successfully from: " + fileName);
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Error during deserialization: " + e.getMessage());
+        }
+        return students;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        List<Student> students = new ArrayList<>();
+
+        int n = scanner.nextInt();
+        scanner.nextLine(); // consume newline
+
+        // Write your code here
+        for (int i = 0; i < n; i++) {
+            int id = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+            String name = scanner.nextLine();
+            double marks = scanner.nextDouble();
+            if (i < n - 1) scanner.nextLine(); // consume newline for next input
+            students.add(new Student(id, name, marks));
+        }
+
+        String fileName = "students.dat";
+        serializeStudents(students, fileName);
+        List<Student> deserializedStudents = deserializeStudents(fileName);
+
+        // Display deserialized data
+        if (deserializedStudents != null) {
+            System.out.println("\nDeserialized Students:");
+            for (Student s : deserializedStudents) {
+                System.out.println(s);
+            }
+        }
+
+        scanner.close();
     }
 }
 ```
 
 ## OUTPUT:
 
-<img width="890" height="201" alt="image" src="https://github.com/user-attachments/assets/edb8b580-9d6d-4835-94c4-48484343830d" />
+<img width="952" height="358" alt="image" src="https://github.com/user-attachments/assets/dbd1ce70-57be-49ff-9cd6-8c2f4e0e7f69" />
 
 ## RESULT:
 
