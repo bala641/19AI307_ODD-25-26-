@@ -1,4 +1,4 @@
-# Ex.No:4(D) DESIGN PATTERN  ---- BEHAVIOUR PATTERN
+# Ex.No:4(E) DESIGN PATTERN  ---- BEHAVIOUR PATTERN
 
 ## QUESTION:
 Develop a weather monitoring system using the Observer Design Pattern. The WeatherStation acts as the subject and notifies multiple display units (MobileDisplay and LEDDisplay) whenever temperature changes. Implement the behavioural pattern so that all registered displays automatically update when the temperature is modified.
