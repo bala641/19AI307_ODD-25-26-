@@ -17,9 +17,9 @@ To count the number of even and odd elements in an array using Java.
 
 ## PROGRAM:
  ```
-Program to implement a Array concept using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+Program to implement a Looping Statement using Java
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
 
 ## SOURCE CODE:
