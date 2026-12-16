@@ -16,10 +16,10 @@ To operationalize Java’s Integer wrapper class for converting, reversing, and 
 7.	Display the result and terminate the program.
 
 ## PROGRAM:
- ```
-Program to implement a Wrapper Class using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+  ```
+Program to implement a Looping Statement using Java
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
 
 ## SOURCE CODE:
