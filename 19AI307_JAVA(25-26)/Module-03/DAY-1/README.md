@@ -19,9 +19,9 @@ To implement inheritance by creating a superclass Vehicle and a subclass Car, an
 
 ## PROGRAM:
  ```
-Program to implement a Inheritance and Aggregation using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+Program to implement a Looping Statement using Java
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
 
 ## SOURCE CODE:
