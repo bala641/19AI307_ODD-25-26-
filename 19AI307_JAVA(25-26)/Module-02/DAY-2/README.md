@@ -18,11 +18,10 @@ To create a Java class ArrayOps with an instance method calculateSum() that retu
 
 ## PROGRAM:
  ```
-Program to implement a Methods using Java
-Developed by: Mukesh R
-RegisterNumber: 212224240098
+Program to implement a Looping Statement using Java
+Developed by: BALA B
+RegisterNumber: 212224100005
 ```
-
 ## SOURCE CODE:
 
 ```JAVA
